@@ -1,6 +1,9 @@
 ---
 import MainLayout from '../layouts/MainLayout.astro';
 import DigitalServicesSection from '../components/sections/DigitalServicesSection.astro';
+import Container from '../components/layout/Container.astro';
+import Section from '../components/layout/Section.astro';
+import Button from '../components/ui/Button.astro';
 import {
   AboutHeroSection,
   HistorySection,
@@ -32,6 +35,7 @@ const breadcrumbSchema = buildBreadcrumbSchema(aboutHero.breadcrumb, Astro.site)
   <LeadershipSection />
   <TeachersPreviewSection />
   <AchievementsSection />
+  <Section id="alumni" spacing="sm" class="bg-cream"><Container><p class="brand-eyebrow text-brand">Keluarga besar madrasah</p><h2 class="brand-heading mt-3 text-ink">Jejak Alumni Khairul Falah</h2><p class="mt-4 max-w-2xl leading-relaxed text-muted">Perjalanan belajar di madrasah menjadi awal dari banyak langkah. Temukan kabar alumni dan sambung kembali silaturahmi.</p><div class="mt-6 flex flex-wrap gap-3"><Button href="/alumni">Kenali Jejak Alumni</Button><Button href="/alumni/isi-data" variant="outline">Isi Data Alumni</Button></div></Container></Section>
   <DigitalServicesSection context="about" />
   <FinalCTASection content={aboutFinalCta} />
 </MainLayout>

@@ -1,0 +1,54 @@
+---
+import { ArrowLeft, CircleCheck, ShieldCheck } from '@lucide/astro';
+import MainLayout from '../../layouts/MainLayout.astro';
+import Container from '../../components/layout/Container.astro';
+import Breadcrumb from '../../components/ui/Breadcrumb.astro';
+import Button from '../../components/ui/Button.astro';
+import { buildBreadcrumbSchema } from '../../lib/seo';
+const crumbs = [{ label: 'Beranda', href: '/' }, { label: 'Jejak Alumni', href: '/alumni' }, { label: 'Isi Data Alumni', href: '/alumni/isi-data' }];
+const breadcrumbSchema = buildBreadcrumbSchema(crumbs, Astro.site);
+const year = new Date().getFullYear();
+---
+<MainLayout title="Isi Data Alumni" description="Lengkapi data alumni MI dan MTs Khairul Falah untuk menyambung silaturahmi. Anda dapat memilih apakah profil boleh tampil di website.">
+  <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} is:inline />
+  <section class="bg-cream py-8 md:py-12"><Container><Breadcrumb items={crumbs} /><p class="brand-eyebrow mt-7 text-brand">Jejak Alumni</p><h1 class="brand-heading mt-3 text-ink">Senang terhubung kembali.</h1><p class="mt-4 max-w-2xl leading-relaxed text-muted">Lengkapi kabar terbaru Anda untuk keluarga besar Khairul Falah. Isian bertanda <span aria-label="wajib diisi">*</span> wajib diisi.</p></Container></section>
+  <section class="bg-surface py-10 md:py-14"><Container class="grid items-start gap-8 lg:grid-cols-[1fr_20rem]">
+    <div>
+      <noscript><p class="mb-6 rounded-xl border border-line bg-white p-5">Aktifkan JavaScript untuk mengirim formulir ini, atau <a href="/contact" class="font-semibold text-brand underline">hubungi madrasah</a> untuk bantuan pendataan.</p></noscript>
+      <form data-alumni-form class="rounded-2xl border border-line bg-white p-6 sm:p-8">
+        <fieldset><legend class="text-xl font-bold text-ink">Identitas alumni</legend><div class="mt-6 grid gap-5 sm:grid-cols-2">
+          <label class="alumni-field sm:col-span-2">Nama lengkap *<input class="alumni-input" name="name" autocomplete="name" required minlength="3" maxlength="100" /></label>
+          <label class="alumni-field">Jenjang saat lulus *<select class="alumni-input" name="level" required><option value="">Pilih jenjang</option><option value="MI">MI Khairul Falah</option><option value="MTs">MTs Khairul Falah</option></select></label>
+          <label class="alumni-field">Tahun lulus *<input class="alumni-input" name="graduationYear" type="number" inputmode="numeric" min="1950" max={year} required placeholder="Contoh: 2018" /></label>
+          <label class="alumni-field sm:col-span-2">Kota/kabupaten domisili<input class="alumni-input" name="city" autocomplete="address-level2" maxlength="100" placeholder="Cukup nama kota/kabupaten" /><span class="text-xs font-normal text-muted">Tidak perlu menuliskan alamat rumah.</span></label>
+        </div></fieldset>
+        <fieldset class="mt-8 border-t border-line pt-7"><legend class="sr-only">Perjalanan setelah madrasah</legend><h2 class="text-xl font-bold text-ink">Kabar Anda sekarang</h2><div class="mt-5 grid gap-5 sm:grid-cols-2">
+          <label class="alumni-field">Kegiatan atau pekerjaan<input class="alumni-input" name="activity" maxlength="100" placeholder="Contoh: Mahasiswa, Guru, Wirausaha" /></label>
+          <label class="alumni-field">Sekolah/kampus/instansi<input class="alumni-input" name="institution" maxlength="120" placeholder="Opsional" /></label>
+          <label class="alumni-field sm:col-span-2">Cerita singkat untuk keluarga madrasah<textarea class="alumni-input min-h-32 resize-y" name="story" maxlength="600" rows="4" placeholder="Ceritakan perjalanan, karya, atau pesan untuk adik kelas."></textarea><span class="text-xs font-normal text-muted">Maksimal 600 karakter. Hindari menuliskan nomor kontak atau informasi pribadi di sini.</span></label>
+        </div></fieldset>
+        <fieldset class="mt-8 border-t border-line pt-7"><legend class="sr-only">Kontak privat</legend><h2 class="text-xl font-bold text-ink">Kontak untuk madrasah</h2><p class="mt-2 text-sm text-muted">Opsional. Kontak disimpan untuk pengelola dan tidak ditampilkan di direktori publik.</p><div class="mt-5 grid gap-5 sm:grid-cols-2">
+          <label class="alumni-field">Nomor WhatsApp<input class="alumni-input" type="tel" name="whatsapp" autocomplete="tel" maxlength="24" placeholder="08… atau +62…" /></label>
+          <label class="alumni-field">Email<input class="alumni-input" type="email" name="email" autocomplete="email" maxlength="254" placeholder="nama@email.com" /></label>
+        </div></fieldset>
+        <fieldset class="mt-8 border-t border-line pt-7"><legend class="sr-only">Persetujuan</legend><h2 class="text-xl font-bold text-ink">Pilihan Anda</h2><div class="mt-5 space-y-5 text-sm leading-relaxed">
+          <label class="flex items-start gap-3"><input type="checkbox" name="dataConsent" required class="mt-1 h-5 w-5 shrink-0 accent-brand" /><span>Saya menyatakan data ini benar dan mengizinkan Yayasan Khairul Falah menyimpannya untuk pendataan serta silaturahmi alumni. *</span></label>
+          <label class="flex items-start gap-3"><input type="checkbox" name="publishConsent" class="mt-1 h-5 w-5 shrink-0 accent-brand" /><span>Saya mengizinkan <strong>nama, jenjang, tahun lulus, domisili, kegiatan, instansi, dan cerita</strong> ditampilkan di Jejak Alumni. Profil akan langsung tampil setelah data berhasil disimpan. WhatsApp dan email tetap privat.</span></label>
+        </div></fieldset>
+        <div class="sr-only" aria-hidden="true"><label>Biarkan bidang ini kosong<input name="website" tabindex="-1" autocomplete="off" /></label></div>
+        <p data-alumni-form-status role="status" aria-live="polite" class="mt-6 text-sm text-brand"></p>
+        <div class="mt-6 flex flex-wrap items-center gap-4"><Button type="submit" id="alumni-submit" disabled>Simpan Data Alumni</Button><a href="/alumni" class="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-brand focus-ring"><ArrowLeft size={16} aria-hidden="true" /> Kembali ke Jejak Alumni</a></div>
+      </form>
+      <div data-alumni-success hidden tabindex="-1" class="rounded-2xl border border-line bg-white p-8"><CircleCheck size={44} class="text-brand" aria-hidden="true" /><h2 class="mt-5 text-2xl font-bold text-ink">Terima kasih, kabar Anda sudah tersimpan.</h2><p data-alumni-success-copy class="mt-4 leading-relaxed text-muted"></p><Button href="/alumni" class="mt-6">Lihat Jejak Alumni</Button><p class="mt-5 text-sm text-muted">Untuk memperbaiki data atau mencabut izin publikasi, silakan <a href="/contact" class="font-semibold text-brand underline">hubungi madrasah</a>.</p></div>
+    </div>
+    <aside class="rounded-2xl border border-line bg-brand-soft p-6"><ShieldCheck size={32} class="text-brand" aria-hidden="true" /><h2 class="mt-4 text-lg font-bold text-ink">Anda menentukan yang tampil.</h2><p class="mt-3 text-sm leading-7 text-muted">Jika izin publikasi tidak dicentang, data tetap tersimpan untuk madrasah dan profil Anda tidak ditampilkan ke publik.</p><p class="mt-4 text-sm leading-7 text-muted">Anda dapat meminta koreksi atau penarikan profil melalui kontak resmi madrasah.</p><Button href="/contact" variant="outline" size="sm" class="mt-5">Hubungi Madrasah</Button></aside>
+  </Container></section>
+</MainLayout>
+<style>
+  .alumni-field { display: flex; flex-direction: column; gap: .5rem; font-size: .875rem; font-weight: 600; color: var(--color-ink); }
+  .alumni-input { display: block; width: 100%; min-height: 3rem; border: 1px solid var(--color-line); border-radius: .5rem; background: var(--color-white); padding: .75rem 1rem; color: var(--color-ink); font-size: 1rem; font-weight: 400; }
+</style>
+<script>
+  import { initAlumniForm } from '../../scripts/alumni-form';
+  initAlumniForm();
+</script>
