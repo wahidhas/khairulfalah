@@ -11,10 +11,11 @@ export const locationHeader: SectionHeader = {
 export const addressLines: string[] = [contactConfig.address, contactConfig.city];
 
 /**
- * Belum ada `mapsLink` resmi dari yayasan (embed/place ID) — selama itu kosong, tautan
- * "Buka di Google Maps" dibangun dari teks alamat asli (bukan koordinat karangan). Bila
- * alamat sendiri masih placeholder, jangan buat tautan sama sekali.
+ * Pin resmi diprioritaskan. Pencarian berdasarkan alamat menjadi fallback bila pin
+ * belum dikonfigurasi; jangan membuat tautan dari alamat placeholder.
  */
 export const mapsHref: string | undefined = isPlaceholder(contactConfig.address)
   ? undefined
   : contactConfig.mapsLink || mapsSearchUrl(addressLines.join(', '));
+
+export const mapsEmbedSrc = contactConfig.mapsEmbedUrl || undefined;
