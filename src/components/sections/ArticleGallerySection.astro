@@ -8,6 +8,7 @@ interface GalleryImage {
   src: string;
   alt: string;
   caption?: string;
+  fit?: 'cover' | 'contain';
 }
 
 interface Props {
@@ -24,7 +25,10 @@ const { gallery } = Astro.props;
       <Grid cols="1-2-3" class="mt-8">
         {gallery.map((image) => (
           <figure class="overflow-hidden rounded-xl">
-            <div class="aspect-square overflow-hidden rounded-xl bg-gray-200">
+            <div class:list={['overflow-hidden rounded-xl bg-gray-200', image.fit === 'contain' ? 'aspect-[3/4]' : 'aspect-square']}>
+              {image.fit === 'contain' ? <a href={image.src} target="_blank" rel="noopener noreferrer" aria-label={`Buka foto ukuran penuh: ${image.alt}`} class="block h-full rounded-xl focus-ring">
+                <SmartImage src={image.src} alt={image.alt} slot="gallery" width={1200} height={1600} class="h-full w-full object-contain" />
+              </a> :
               <SmartImage
                 src={image.src}
                 alt={image.alt}
@@ -32,7 +36,7 @@ const { gallery } = Astro.props;
                 width={1200}
                 height={1200}
                 class="h-full w-full object-cover"
-              />
+              />}
             </div>
             {image.caption && (
               <figcaption class="mt-2 text-center text-sm text-gray-600">{image.caption}</figcaption>
