@@ -1,0 +1,61 @@
+---
+import { ArrowUpRight, GraduationCap, HeartHandshake, Search, Users } from '@lucide/astro';
+import MainLayout from '../../layouts/MainLayout.astro';
+import Container from '../../components/layout/Container.astro';
+import Section from '../../components/layout/Section.astro';
+import Breadcrumb from '../../components/ui/Breadcrumb.astro';
+import Button from '../../components/ui/Button.astro';
+import { buildBreadcrumbSchema } from '../../lib/seo';
+const crumbs = [{ label: 'Beranda', href: '/' }, { label: 'Jejak Alumni', href: '/alumni' }];
+const breadcrumbSchema = buildBreadcrumbSchema(crumbs, Astro.site);
+---
+<MainLayout title="Jejak Alumni" description="Temukan jejak alumni MI dan MTs Khairul Falah. Sambung silaturahmi, bagikan perjalanan, dan lengkapi data alumni madrasah.">
+  <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} is:inline />
+  <header class="border-b border-line bg-cream py-10 md:py-16">
+    <Container>
+      <Breadcrumb items={crumbs} />
+      <div class="mt-8 grid items-center gap-8 lg:grid-cols-[1.3fr_1fr] lg:gap-16">
+        <div>
+          <p class="brand-eyebrow text-brand">Keluarga besar Khairul Falah</p>
+          <h1 class="hero-heading mt-4 text-ink">Jejak Alumni<span class="text-brand">.</span></h1>
+          <p class="mt-5 max-w-xl text-lg leading-relaxed text-muted">Pernah belajar bersama.<br class="hidden sm:block" /> Kini bertumbuh dan memberi arti di mana saja.</p>
+          <p class="mt-4 max-w-xl leading-relaxed text-muted">Mari sambung kembali silaturahmi. Temukan teman seangkatan dan bagikan perjalanan Anda setelah meninggalkan bangku madrasah.</p>
+          <div class="mt-7 flex flex-wrap gap-3"><Button href="/alumni/isi-data">Isi Data Alumni <ArrowUpRight size={18} aria-hidden="true" /></Button><Button href="#direktori-alumni" variant="outline">Temukan Alumni</Button></div>
+        </div>
+        <div class="rounded-3xl bg-brand p-7 text-white sm:p-9">
+          <GraduationCap size={52} class="text-gold" aria-hidden="true" />
+          <p class="mt-6 text-2xl font-bold leading-snug">Dibentuk,<br /><span class="font-medium italic text-gold">bukan hanya diajar.</span></p>
+          <p class="mt-5 text-sm leading-7 text-white/85">Nilai yang dipelajari menjadi bekal untuk melanjutkan pendidikan, bekerja, berkarya, dan mengabdi.</p>
+          <div class="mt-6 flex items-center gap-3 border-t border-white/20 pt-5 text-sm"><HeartHandshake size={24} class="shrink-0 text-gold" aria-hidden="true" /><span>Jejak berbeda, ikatan yang tetap sama.</span></div>
+        </div>
+      </div>
+    </Container>
+  </header>
+  <Section id="direktori-alumni" class="bg-surface" spacing="sm">
+    <Container>
+      <div class="flex flex-wrap items-end justify-between gap-4"><div><p class="brand-eyebrow text-brand">Tetap terhubung</p><h2 class="brand-heading mt-3 text-ink">Kenali perjalanan alumni.</h2></div><p class="flex items-center gap-2 text-sm text-muted"><Users size={20} aria-hidden="true" /><span data-alumni-total>Memuat profil publik…</span></p></div>
+      <form data-alumni-search class="mt-8 grid gap-4 rounded-2xl border border-line bg-white p-5 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_auto]">
+        <label class="block text-sm font-semibold text-ink">Nama alumni<input type="search" name="search" maxlength="100" placeholder="Cari teman atau nama alumni" class="alumni-input mt-2" /></label>
+        <label class="block text-sm font-semibold text-ink">Jenjang<select name="level" class="alumni-input mt-2"><option value="">Semua jenjang</option><option value="MI">MI Khairul Falah</option><option value="MTs">MTs Khairul Falah</option></select></label>
+        <label class="block text-sm font-semibold text-ink">Tahun lulus<select name="year" class="alumni-input mt-2"><option value="">Semua angkatan</option></select></label>
+        <Button type="submit" class="self-end"><Search size={18} aria-hidden="true" /> Cari Alumni</Button>
+      </form>
+      <p class="mt-4 text-sm text-muted">Daftar ini hanya memuat alumni yang mengizinkan profilnya dipublikasikan. Nomor kontak tidak ditampilkan.</p>
+      <p data-alumni-status role="status" aria-live="polite" class="mt-7 text-sm text-muted">Sedang memuat data alumni…</p>
+      <div data-alumni-error hidden class="mt-5 rounded-2xl border border-line bg-white p-7"><p>Data alumni belum dapat dimuat. Silakan coba kembali.</p><button data-alumni-retry type="button" class="mt-4 min-h-11 rounded-lg border border-brand px-5 py-2 font-semibold text-brand focus-ring">Coba Lagi</button></div>
+      <div data-alumni-empty hidden class="mt-5 rounded-2xl border border-dashed border-line bg-white px-6 py-12 text-center"><GraduationCap size={40} class="mx-auto text-brand" aria-hidden="true" /><h3 class="mt-4 text-xl font-bold text-ink" data-alumni-empty-title>Belum ada profil alumni yang dipublikasikan.</h3><p class="mx-auto mt-3 max-w-lg text-muted" data-alumni-empty-copy>Jadilah bagian dari awal silaturahmi ini. Lengkapi data Anda dan pilih apakah profil boleh ditampilkan.</p><Button href="/alumni/isi-data" class="mt-6">Isi Data Alumni</Button></div>
+      <ul data-alumni-results class="mt-5 grid gap-6 sm:grid-cols-2 lg:grid-cols-3" aria-label="Profil alumni"></ul>
+      <nav data-alumni-pagination hidden aria-label="Halaman direktori alumni" class="mt-8 flex flex-wrap items-center justify-center gap-4"><button data-alumni-prev type="button" class="min-h-11 rounded-lg border border-brand px-4 py-2 text-sm font-semibold text-brand focus-ring disabled:opacity-40">Sebelumnya</button><span data-alumni-page class="text-sm text-muted"></span><button data-alumni-next type="button" class="min-h-11 rounded-lg border border-brand px-4 py-2 text-sm font-semibold text-brand focus-ring disabled:opacity-40">Berikutnya</button></nav>
+      <noscript><p class="mt-6 rounded-xl border border-line bg-white p-5">Aktifkan JavaScript untuk memuat direktori dan mengisi data alumni. Jika memerlukan bantuan, silakan <a href="/contact" class="font-semibold text-brand underline">hubungi madrasah</a>.</p></noscript>
+    </Container>
+  </Section>
+</MainLayout>
+
+<style is:global>
+  .alumni-input { display: block; width: 100%; min-height: 3rem; border: 1px solid var(--color-line); border-radius: .5rem; background: var(--color-white); padding: .75rem 1rem; color: var(--color-ink); font-size: 1rem; font-weight: 400; }
+  .alumni-input:focus-visible { outline: 3px solid var(--color-brand); outline-offset: 2px; }
+</style>
+<script>
+  import { initAlumniDirectory } from '../../scripts/alumni-directory';
+  initAlumniDirectory();
+</script>

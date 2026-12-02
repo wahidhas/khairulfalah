@@ -60,7 +60,7 @@ for (const [route, { html }] of pages) {
     }
   }
 }
-for (const route of ['/', '/mi/', '/mts/', '/ppdb/', '/spmb/mi/', '/spmb/mts/', '/about/', '/teachers/', '/transformasi/', '/kurikulum/', '/student-life/', '/articles/', '/contact/', '/programs/future-skills/']) {
+for (const route of ['/', '/mi/', '/mts/', '/ppdb/', '/spmb/mi/', '/spmb/mts/', '/about/', '/teachers/', '/alumni/', '/alumni/isi-data/', '/transformasi/', '/kurikulum/', '/student-life/', '/articles/', '/contact/', '/programs/future-skills/']) {
   if (!pages.has(route)) errors.push(`Required route missing: ${route}`);
 }
 const sitemap = await readFile(path.join(root, 'sitemap-0.xml'), 'utf8');
