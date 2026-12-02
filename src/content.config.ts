@@ -49,6 +49,7 @@ const articles = defineCollection({
           src: z.string(),
           alt: z.string(),
           caption: z.string().optional(),
+          fit: z.enum(['cover', 'contain']).default('cover'),
         })
       )
       .default([]),
